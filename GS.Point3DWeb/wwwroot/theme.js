@@ -115,6 +115,37 @@
     };
 
     set(get());
+
+    // The size of the text (the header's A− / A+): everything measured in rem follows the root's.
+    const SIZE_KEY = 'gsTextSize';
+    const SIZES = [80, 90, 100, 110, 125, 140, 160];
+
+    function storedSize() {
+        const value = Number(stored(SIZE_KEY));
+        return SIZES.includes(value) ? value : 100;
+    }
+
+    // Kept here too, so the buttons still step where the browser won't store anything.
+    let size = storedSize();
+
+    function resize(value) {
+        size = value;
+        root.style.fontSize = value === 100 ? '' : value + '%';
+    }
+
+    window.gsText = {
+        step: by => {
+            const next = SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(size) + by))];
+            try { localStorage.setItem(SIZE_KEY, next); } catch { /* not remembered */ }
+            resize(next);
+        }
+    };
+
+    resize(size);
+    // Other windows of the app (the log, the help) follow at once.
+    window.addEventListener('storage', e => {
+        if (e.key === SIZE_KEY || e.key === null) resize(storedSize());
+    });
 })();
 
 // Copy text to the clipboard (Export); falls back to a hidden textarea where the clipboard API isn't available (a page that

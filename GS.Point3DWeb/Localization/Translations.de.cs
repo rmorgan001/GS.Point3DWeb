@@ -21,6 +21,9 @@ internal static partial class Translations
     /// <summary>German (de). Keys are the English text used with <see cref="L.T(string)"/>.</summary>
     private static readonly Dictionary<string, string> German = new(StringComparer.Ordinal)
     {
+        ["Text size"] = "Textgröße",
+        ["Smaller text"] = "Kleinerer Text",
+        ["Larger text"] = "Größerer Text",
         ["Colour theme"] = "Farbschema",
         ["Light, for daylight"] = "Hell, für Tageslicht",
         ["Day"] = "Tag",

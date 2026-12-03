@@ -21,6 +21,9 @@ internal static partial class Translations
     /// <summary>Italian (it). Keys are the English text used with <see cref="L.T(string)"/>.</summary>
     private static readonly Dictionary<string, string> Italian = new(StringComparer.Ordinal)
     {
+        ["Text size"] = "Dimensione del testo",
+        ["Smaller text"] = "Testo più piccolo",
+        ["Larger text"] = "Testo più grande",
         ["Colour theme"] = "Tema colori",
         ["Light, for daylight"] = "Chiaro, per la luce del giorno",
         ["Day"] = "Giorno",

@@ -90,11 +90,25 @@
     color: var(--mare);
 }
 
+/* The tools wrap onto a second row rather than run off the window (larger text, or a long language). */
 .header-tools {
     display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem;
-    flex: none;
+    justify-content: flex-end;
+    gap: .5rem 1.25rem;
+    min-width: 0;
+    padding: .4rem 0;
+}
+
+/* Wide windows: the line under the name gives way first; the name and version always stay whole. */
+@media (min-width: 1001px) {
+    .brand {
+        flex: 0 1000 auto;
+        min-width: 16rem;
+        overflow: hidden;
+    }
 }
 
 .connected-count {
@@ -408,7 +422,7 @@
 .sidebar {
     display: flex;
     flex-direction: column;
-    flex: 0 0 270px;
+    flex: 0 0 16.875rem;
     min-height: 0;
     padding: .9rem .75rem .75rem;
     border-right: 1px solid var(--line);
@@ -886,6 +900,15 @@ html[data-sidebar="collapsed"] .lock {
         flex-wrap: wrap;
         gap: .5rem .75rem;
         min-width: 0;
+    }
+
+    /* With large text the five themes don't fit a phone's width on one line. */
+    .header-tools ::deep .theme-switch {
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+        border-radius: var(--radius-sm);
     }
 
     /* Keep the language menu at the right, so its list (anchored right) stays on screen. */

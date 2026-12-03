@@ -31,6 +31,8 @@ pointing from any browser.
   time and, in the panel, when the server read them. Older servers are read one property at a time.
 - **On top:** a checkbox in the top bar keeps the browser window above all other windows (when
   the browser runs on the same Windows computer as the app).
+- **Text size:** **A−** and **A+** in the top bar make the text smaller or larger; each browser
+  remembers its choice.
 - **Fits small windows:** in a narrow window the top bar folds behind a menu button, the server
   list collapses, and the views fill the window down to the bottom edge.
 - **Two ways to connect:**

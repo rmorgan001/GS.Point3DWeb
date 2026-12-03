@@ -21,6 +21,9 @@ internal static partial class Translations
     /// <summary>Simplified Chinese (Mandarin) (zh-Hans). Keys are the English text used with <see cref="L.T(string)"/>.</summary>
     private static readonly Dictionary<string, string> ChineseSimplified = new(StringComparer.Ordinal)
     {
+        ["Text size"] = "文字大小",
+        ["Smaller text"] = "缩小文字",
+        ["Larger text"] = "放大文字",
         ["Colour theme"] = "颜色主题",
         ["Light, for daylight"] = "浅色，适合白天",
         ["Day"] = "白天",

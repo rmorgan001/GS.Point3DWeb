@@ -19,7 +19,7 @@ jobs:
   build:
     # Windows, like the app's main target: ASCOM COM drivers and the Event Log are Windows-only.
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     env:
       DOTNET_NOLOGO: true
@@ -44,6 +44,23 @@ jobs:
       # only read when it runs, so it is never needed here.)
       - name: Build
         run: dotnet build GS.Point3DWeb.slnx --configuration Release --no-restore
+
+      # The tests aren't in GS.Point3DWeb.slnx, so they're built and run on their own. A test that runs for over
+      # 5 minutes is stopped and named, so a hang can't use up the job's time.
+      - name: Test
+        run: >
+          dotnet test tests/GS.Point3DWeb.Tests/GS.Point3DWeb.Tests.csproj --configuration Release
+          --logger trx --results-directory TestResults
+          --blame-hang-timeout 5m --blame-hang-dump-type none
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults
+          if-no-files-found: ignore
+          retention-days: 14
 
       # The web app only: the feature key tool must never be shipped with it.
       - name: Publish

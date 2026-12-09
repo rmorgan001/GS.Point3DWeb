@@ -19,7 +19,7 @@ jobs:
   build:
     # Windows, like the app's main target: ASCOM COM drivers and the Event Log are Windows-only.
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     env:
       DOTNET_NOLOGO: true
@@ -45,6 +45,23 @@ jobs:
       - name: Build
         run: dotnet build GS.Point3DWeb.slnx --configuration Release --no-restore
 
+      # The tests aren't in GS.Point3DWeb.slnx, so they're built and run on their own. A test that runs for over
+      # 5 minutes is stopped and named, so a hang can't use up the job's time.
+      - name: Test
+        run: >
+          dotnet test tests/GS.Point3DWeb.Tests/GS.Point3DWeb.Tests.csproj --configuration Release
+          --logger trx --results-directory TestResults
+          --blame-hang-timeout 5m --blame-hang-dump-type none
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults
+          if-no-files-found: ignore
+          retention-days: 14
+
       # The web app only: the feature key tool must never be shipped with it.
       - name: Publish
         run: >
@@ -59,3 +76,25 @@ jobs:
           path: publish
           if-no-files-found: error
           retention-days: 14
+
+  # The settings tests (servers.json, feature.key, backups) skip on Windows, where the app always uses the real
+  # %APPDATA%. tests/run-tests.sh runs the whole suite on Linux with a throw-away settings folder, so they run here.
+  test-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test with a throw-away settings folder
+        run: bash tests/run-tests.sh --configuration Release --blame-hang-timeout 5m --blame-hang-dump-type none

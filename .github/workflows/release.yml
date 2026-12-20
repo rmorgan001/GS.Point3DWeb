@@ -14,7 +14,7 @@ name: Release
 # It can also be run by hand (Actions > Release > Run workflow) with an existing tag, for example to
 # release a tag again with this version of the workflow.
 #
-# The version shown in the app comes from the tag, not from Directory.Build.props.
+# The version is set by a release pull request (Directory.Build.props and CHANGELOG.md); the tag must match it, or the build stops.
 on:
   push:
     tags: ['v*.*.*']
@@ -79,6 +79,8 @@ jobs:
       contents: write # create the release and upload its files
 
     steps:
+      - uses: actions/checkout@v5
+
       - name: Download the packages
         uses: actions/download-artifact@v8
         with:
@@ -111,6 +113,18 @@ jobs:
           The downloads aren't code-signed. On Windows, if "Windows protected your PC" appears, click **More info** then **Run anyway**, or unblock the `.zip` before extracting it (right-click it, **Properties**, tick **Unblock**). On macOS, if the app is blocked, run `xattr -dr com.apple.quarantine` on the extracted folder. The macOS downloads can appear a little after the others, as GitHub's macOS build machines are sometimes slow to start. `SHA256SUMS.txt` lists each file's checksum.
 
           EOF
+
+      # The version's section of CHANGELOG.md ("## [1.1.06] - ..." up to the next "## [") goes first. A pre-release
+      # (v1.2.0-rc.1) uses its release's section when there is one.
+      - name: Add the version's notes from CHANGELOG.md
+        run: |
+          version="${TAG#v}"; version="${version%%-*}"
+          awk -v h="## [$version]" 'index($0,h)==1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > changes.md
+          if grep -q '[^[:space:]]' changes.md; then
+            { echo "## What's changed"; echo; cat changes.md; echo; cat notes.md; } > all.md && mv all.md notes.md
+          elif [[ "$TAG" != *-* ]]; then
+            echo "::error::CHANGELOG.md has no notes under ## [$version]"; exit 1
+          fi
 
       - name: Create the release
         env:

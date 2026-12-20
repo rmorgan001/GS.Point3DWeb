@@ -56,6 +56,12 @@ jobs:
             echo "::error::Tag '$TAG' is not a version like v1.0.0 or v1.1.0-beta.1"
             exit 1
           fi
+          # The version is set by the release pull request: the tag must be the one in Directory.Build.props.
+          props=$(sed -n 's:.*<Version>\([^<]*\)</Version>.*:\1:p' Directory.Build.props | head -1)
+          if [[ "${version%%-*}" != "$props" ]]; then
+            echo "::error::The tag is $TAG but Directory.Build.props has Version $props. Merge a release pull request that sets the version first."
+            exit 1
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           # File version: the numeric part plus this workflow's run number, so a pre-release (1.1.0-rc.1)
           # and the final release (1.1.0) of the same version don't get the same file version.

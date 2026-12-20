@@ -7,7 +7,6 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <DisableGitVersion>true</DisableGitVersion>
     <ServerGarbageCollection>false</ServerGarbageCollection>
   </PropertyGroup>
 

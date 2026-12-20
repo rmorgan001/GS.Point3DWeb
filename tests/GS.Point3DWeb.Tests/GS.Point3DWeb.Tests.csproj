@@ -6,7 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <DisableGitVersion>true</DisableGitVersion>
     <NoWarn>$(NoWarn);xUnit1031;CA1416</NoWarn>
   </PropertyGroup>
 

@@ -9,7 +9,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
-    <DisableGitVersion>true</DisableGitVersion>
   </PropertyGroup>
 
 </Project>
